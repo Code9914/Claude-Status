@@ -1,0 +1,13 @@
+{
+  "name": "mes-mods",
+  "description": "Mes mods Claude Code",
+  "owner": {
+    "name": "Code9914"
+  },
+  "plugins": [
+    {
+      "name": "barre-prompt",
+      "source": "./"
+    }
+  ]
+}

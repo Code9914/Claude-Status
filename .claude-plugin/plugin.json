@@ -1,0 +1,10 @@
+{
+  "name": "barre-prompt",
+  "version": "0.4.0",
+  "description": "Une bande au-dessus de la zone de texte : contexte, limites 5 h et 7 jours, et un bouton Master prompt qui réécrit ton brouillon.",
+  "types": "./types/index.d.ts",
+  "author": {
+    "name": "Code9914"
+  },
+  "license": "MIT"
+}

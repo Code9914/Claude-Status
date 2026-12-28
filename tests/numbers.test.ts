@@ -168,10 +168,14 @@ describe('the wording fits the width', () => {
 
   test('never wider than the bar, down to the shortest wording', async () => {
     for (const buttons of [
-      { isBusy: false, spare: undefined },
-      { isBusy: true, spare: undefined },
-      { isBusy: false, spare: 'original' },
-      { isBusy: false, spare: 'rewrite' },
+      { doing: null, spare: undefined, next: undefined },
+      { doing: null, spare: undefined, next: 'fresh' },
+      { doing: null, spare: 'original', next: 'fresh' },
+      { doing: null, spare: 'rewrite', next: 'resume' },
+      { doing: 'confirm', spare: undefined, next: 'fresh' },
+      { doing: 'rewrite', spare: undefined, next: 'fresh' },
+      { doing: 'summary', spare: 'original', next: 'fresh' },
+      { doing: 'restart', spare: undefined, next: undefined },
     ] as const) {
       for (let columns = 20; columns <= 200; columns += 1) {
         const words = layoutFor(columns, rings, buttons)
@@ -188,7 +192,7 @@ describe('the wording fits the width', () => {
       sevenDay: { ...ring(8), resets: 'Wed 01:00' },
     }
     const shown = (columns: number) => {
-      const words = layoutFor(columns, usual, { isBusy: false, spare: undefined })
+      const words = layoutFor(columns, usual, { doing: null, spare: undefined, next: 'fresh' })
 
       return [resetText(words, usual.fiveHour), resetText(words, usual.sevenDay), words.wraps]
     }

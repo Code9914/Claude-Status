@@ -112,7 +112,7 @@ describe('the bar', () => {
 
       for (const part of ['Context 34%', '5h 72%', '7d 8%']) expect(words).toContain(part)
       expect(words).not.toMatch(/cache|warm|cold/i)
-      expect((await ui.findAll({ type: 'Button' })).map(one => one.key)).toEqual(['master'])
+      expect((await ui.findAll({ type: 'Button' })).map(one => one.key)).toEqual(['fresh', 'master'])
 
       if (surface === 'terminal') {
         expect(words).toContain('◔')
@@ -144,7 +144,7 @@ describe('the bar', () => {
     for (const surface of SURFACES) {
       expect(await read(surface)).toMatch(new RegExp(`5h 72% resets (\\w{3} )?${time}`))
       expect(await read(surface)).toMatch(/7d 8% resets \w{3} \d\d:\d\d/)
-      expect(await read(surface, 75)).toMatch(new RegExp(`5h 72% → (\\w{3} )?${time}`))
+      expect(await read(surface, 88)).toMatch(new RegExp(`5h 72% → (\\w{3} )?${time}`))
     }
 
     await world.clock.advance(120 * MIN)

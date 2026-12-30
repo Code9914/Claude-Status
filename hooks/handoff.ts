@@ -14,6 +14,7 @@ Cover, leaving out what does not apply:
 - The person's rules: every constraint, preference and "do not" they gave, in their own words where the words matter, with the language they write in and how they like to be answered.
 - Files and commands: exact paths, what each file is for, uncommitted changes, branches, addresses, and commands that work here.
 - Traps: errors met and how they were solved.
+- Warnings: what the person was told and may still need. Risks and their consequences, what to avoid, how to undo a change, and what to do if a step fails, even when it has not happened yet.
 
 Rules:
 - Write in the person's language, addressed to Claude.
@@ -22,7 +23,8 @@ Rules:
 - If a question to the person is still open, say that it must be asked again, and not answered for them.
 - If nothing is left to do, say so, and have Claude say it is ready and wait. Do not make up work.
 - Never copy a password, a key or a token. Say where it is found.
-- As short as it can be with nothing lost: usually under 1,000 words.
+- As short as it can be with nothing lost. A short conversation takes a few hundred words, a long one up to 1,500. Leave out how things were found before anything the person said or was told.
+- Before you reply, go back over every message of the person, from the first to the last: each request, choice and rule must be there, or be finished and no longer matter.
 
 Answer now, with no tool and no long thinking. Reply with the message between <handoff> and </handoff>, and nothing else.`
 
@@ -48,7 +50,7 @@ export function messageOf(summary: string, transcript: string): string {
   const where =
     transcript === ''
       ? ''
-      : `\n\nIf a detail is missing, the whole earlier conversation is in \`${transcript}\` (JSON lines, possibly long: search it, do not read it whole).`
+      : `\n\nA summary leaves things out, above all what came before a compaction. The whole earlier conversation is in \`${transcript}\` (JSON lines, possibly long: search it, do not read it whole). Look there before you tell me that something was not said or done, and before you ask me for something I may have told you already.`
 
   return `This continues an earlier conversation that I have just cleared. Claude wrote this summary of it for you, at my request. Pick the work up from there.\n\n${summary}${where}`
 }

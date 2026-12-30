@@ -590,7 +590,7 @@ function whyNot(reply: Reply | undefined): string {
   if (reply.isAnswered) return 'the reply was cut short'
   if (reply.reason === 'aborted') return 'it took too long'
   if (reply.reason === 'empty-reply') return 'the reply was empty'
-  if (reply.reason === 'nothing-to-fork') return 'there is nothing to sum up yet'
+  if (reply.reason === 'nothing-to-fork') return 'the conversation was just reopened: send a message first'
 
   return reply.error === 'rate_limit' ? 'usage limit reached' : 'Claude could not be reached'
 }

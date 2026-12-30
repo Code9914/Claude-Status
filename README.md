@@ -32,7 +32,8 @@ Un appui, puis **Yes** pour confirmer : résumé, `/clear`, envoi. **No**, 15 se
 - Le résumé est enregistré avant de vider quoi que ce soit. S'il est incomplet ou ne peut pas être enregistré, la conversation reste comme elle est.
 - S'il n'a pas pu partir, le bouton **Resume** le met dans la zone de texte. Il est proposé pendant 24 heures dans une conversation vide du même dossier, après une minute au plus.
 - L'ancienne conversation reste sur le disque : `claude --resume` la rouvre depuis un terminal, dans le même dossier.
-- Si la conversation a déjà été compactée, le résumé part de la version compactée.
+- C'est un résumé : il garde l'essentiel, pas chaque détail. Si la conversation a déjà été compactée, il part de la version compactée. Le message envoyé donne le chemin de l'ancienne conversation et demande à Claude d'y chercher avant de dire qu'une chose n'a pas été dite ; il peut demander l'autorisation de la lire.
+- Dans une conversation qu'on vient de rouvrir, envoie d'abord un message.
 
 Le résumé relit toute la conversation avec son modèle : il coûte à peu près un message.
 

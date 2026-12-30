@@ -132,7 +132,7 @@ describe('Fresh start', () => {
 
   const useless = {
     'an API error': { isAnswered: false, reason: 'api-error', status: 529, error: 'overloaded', usage: spent },
-    'nothing to sum up': { isAnswered: false, reason: 'nothing-to-fork' },
+    'a conversation just reopened': { isAnswered: false, reason: 'nothing-to-fork' },
     'a summary cut short': answer('<handoff>Goal: the dou'),
     'an empty summary': answer('<handoff> </handoff>'),
   }
@@ -406,6 +406,11 @@ describe('a summary left behind', () => {
     expect(world.store.size).toBe(0)
     await ui.unmount()
   })
+})
+
+test('the message says where to look for what the summary left out', async () => {
+  expect(messageOf(SUMMARY, '/log/one.jsonl')).toMatch(/\/log\/one\.jsonl[\s\S]*before you tell me that something was not said/)
+  expect(messageOf(SUMMARY, '')).not.toContain('JSON lines')
 })
 
 test('only a whole summary counts', async () => {

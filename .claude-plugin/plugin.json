@@ -1,6 +1,6 @@
 {
   "name": "barre-prompt",
-  "version": "0.5.1",
+  "version": "0.5.2",
   "description": "Une bande au-dessus de la zone de texte : contexte, limites 5 h et 7 jours, un bouton Master prompt qui réécrit ton brouillon et un bouton Fresh start qui résume la conversation, la vide et reprend le travail.",
   "types": "./types/index.d.ts",
   "author": {
